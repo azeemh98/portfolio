@@ -316,8 +316,42 @@
     .app-copy, .app-visual{ padding:32px 26px; }
   }
 </style>
+<script>
+/* Swarm Rebuild intro: runs once per session, never with reduced motion or without JS */
+(function(){try{var d=document.documentElement,seen=false;try{seen=sessionStorage.getItem('swarmSeen')==='1'}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('swarm-on');}catch(e){}})();
+</script>
+<style>
+  #swarm{display:none}
+  html.swarm-on #swarm{display:block;position:fixed;inset:0;z-index:9999;background-color:#1a0509;transition:background-color .9s ease, opacity .5s ease;}
+  html.swarm-on #swarm.clear{background-color:rgba(26,5,9,0)}
+  html.swarm-on #swarm.gone{opacity:0}
+  #swarm canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #swarm .sw-cap{position:absolute;left:0;right:0;text-align:center;font-family:'Marcellus',serif;font-size:.74rem;letter-spacing:.42em;text-transform:uppercase;color:#e8c66b;opacity:0;transition:opacity .5s ease, transform .5s ease;transform:translateY(8px);pointer-events:none}
+  #swarm .sw-cap.show{opacity:.9;transform:none}
+  #swarm .sw-hud{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);font:600 .64rem/1 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#cbb6a8;display:flex;gap:14px;align-items:center;white-space:nowrap;transition:opacity .4s ease;pointer-events:none}
+  #swarm .sw-hud b{color:#e8c66b;font-weight:600;min-width:3em;text-align:right;letter-spacing:.12em}
+  #swarm .sw-bar{width:110px;height:1px;background:rgba(212,175,55,.25);position:relative;overflow:hidden}
+  #swarm .sw-bar i{position:absolute;inset:0;background:#d4af37;transform-origin:left;transform:scaleX(0)}
+  #swarm .sw-skip{position:absolute;top:18px;right:18px;font:600 .62rem 'Inter',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#cbb6a8;background:transparent;border:1px solid rgba(212,175,55,.32);border-radius:99px;padding:9px 16px;cursor:pointer;transition:opacity .4s ease,color .2s,border-color .2s}
+  #swarm .sw-skip:hover,#swarm .sw-skip:focus-visible{color:#f3dfa0;border-color:#d4af37;outline:none}
+  #swarm.clear .sw-hud,#swarm.clear .sw-skip,#swarm.clear .sw-cap{opacity:0;pointer-events:none}
+  html.swarm-on header.nav, html.swarm-on .hero .eyebrow, html.swarm-on .hero-title, html.swarm-on .hero-sub,
+  html.swarm-on .hero-tags, html.swarm-on .hero .btn-row, html.swarm-on .hero-photo-wrap, html.swarm-on .scroll-cue{opacity:0}
+  html.swarm-on .sw-landed{animation:swLand .75s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes swLand{from{opacity:0;filter:blur(8px);transform:translateY(10px) scale(.985)}to{opacity:1;filter:none;transform:none}}
+  .scroll-cue.sw-landed{animation-name:swLandC}
+  @keyframes swLandC{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translateX(-50%)}}
+</style>
 </head>
 <body>
+<div id="swarm">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sw-cap" aria-hidden="true">Product Designer · Lucknow</div>
+  <div class="sw-hud" aria-hidden="true"><span class="sw-st">Deploying swarm</span><span class="sw-bar"><i></i></span><b>0%</b></div>
+  <button class="sw-skip" type="button" aria-label="Skip intro animation">Skip</button>
+</div>
+
 <div class="motif-layer"></div>
 
 <header class="nav">
@@ -1049,6 +1083,131 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold:.14 });
   document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+</script>
+<script>
+/* Swarm Rebuild intro — burst, assemble name, rebuild hero element by element */
+(function(){
+  var d=document.documentElement; if(!d.classList.contains('swarm-on')) return;
+  var box=document.getElementById('swarm'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  var pct=box.querySelector('.sw-hud b'), st=box.querySelector('.sw-st'), bar=box.querySelector('.sw-bar i'), cap=box.querySelector('.sw-cap');
+  var DPR=Math.min(window.devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  var mobile=W<720, N=mobile?850:1700, COLORS=['#f3dfa0','#e8c66b','#d4af37','#b8912a'];
+  var T_FORM=650, T_HOLD=1900, T_BUILD=2450, done=false, raf, t0=performance.now();
+  var fontReady=false; try{ document.fonts.load('600 120px "Cormorant Garamond"').then(function(){fontReady=true;}); }catch(e){ fontReady=true; }
+
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  var P=[];
+  for(var i=0;i<N;i++){var a=rnd(0,Math.PI*2), sp=rnd(1.5,mobile?7:10);
+    P.push({x:W/2+rnd(-6,6),y:H/2+rnd(-6,6),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:rnd(.8,2.1),c:COLORS[i%4],al:rnd(.55,1),
+      mode:0,fx:0,fy:0,tx:0,ty:0,del:0,dur:1,cur:0,fade:1});}
+
+  // ---- target sets
+  function textPoints(){
+    var c=document.createElement('canvas'), g=c.getContext('2d'); c.width=W; c.height=H;
+    var fs=Math.min(W*(mobile?.17:.105),170), y=H*.44;
+    g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle';
+    g.font='600 '+fs+'px "Cormorant Garamond", Georgia, serif';
+    if(mobile){ g.fillText('Azeem',W/2,y-fs*.48); g.fillText('Hashmi',W/2,y+fs*.48); cap.style.top=(y+fs*1.15)+'px'; }
+    else { g.fillText('Azeem Hashmi',W/2,y); cap.style.top=(y+fs*.62)+'px'; }
+    var data=g.getImageData(0,0,W,H).data, pts=[], step=mobile?3:4;
+    for(var yy=0;yy<H;yy+=step) for(var xx=0;xx<W;xx+=step) if(data[(yy*W+xx)*4+3]>140) pts.push([xx,yy]);
+    return shuffle(pts);
+  }
+  var SEL=['.hero-photo-wrap','.hero-title','.hero .eyebrow','.hero-sub','.hero-tags','.hero .btn-row','header.nav','.scroll-cue'];
+  var parts=[];
+  function buildTargets(){
+    var els=[], tot=0;
+    SEL.forEach(function(s){var el=document.querySelector(s); if(!el) return; var r=el.getBoundingClientRect();
+      if(r.width<2||r.bottom<0||r.top>H) { el.classList.add('sw-landed'); return; }
+      var w=Math.pow(r.width*r.height,.6); els.push({el:el,r:r,w:w}); tot+=w;});
+    var idx=shuffle(P.map(function(_,i){return i;})), k=0;
+    els.forEach(function(e,n){
+      var cnt=n===els.length-1?N-k:Math.round(N*e.w/tot), r=e.r, start=n*75;
+      for(var j=0;j<cnt&&k<N;j++,k++){
+        var p=P[idx[k]], x, y;
+        if(Math.random()<.45){ var per=2*(r.width+r.height), u=Math.random()*per;
+          if(u<r.width){x=r.left+u;y=r.top;} else if(u<r.width+r.height){x=r.right;y=r.top+u-r.width;}
+          else if(u<2*r.width+r.height){x=r.right-(u-r.width-r.height);y=r.bottom;} else {x=r.left;y=r.bottom-(u-2*r.width-r.height);}
+        } else { x=rnd(r.left,r.right); y=rnd(r.top,r.bottom); }
+        go(p,x,y,start+rnd(0,140),rnd(560,820)); p.fade=1; p.dieAt=0;
+      }
+      parts.push({el:e.el,at:start+520});
+    });
+  }
+  function go(p,x,y,del,dur){p.fx=p.x;p.fy=p.y;p.tx=x;p.ty=y;p.del=del;p.dur=dur;p.mode=1;p.cur=rnd(-1,1)*rnd(40,120);}
+
+  // ---- phases
+  var phase=0, buildT=0;
+  function hud(text,v){ if(text) st.textContent=text; pct.textContent=Math.round(v)+'%'; bar.style.transform='scaleX('+(v/100)+')'; }
+
+  function frame(now){
+    if(done) return;
+    var t=now-t0;
+    if(phase===0 && t>=T_FORM && (fontReady||t>T_FORM+400)){
+      phase=1; var pts=textPoints();
+      for(var i=0;i<N;i++){ var q=pts[i%pts.length]||[W/2,H/2]; go(P[i],q[0]+rnd(-.6,.6),q[1]+rnd(-.6,.6),rnd(0,320),rnd(850,1150)); }
+      hud('Assembling',30);
+    }
+    if(phase===1 && t>=T_HOLD){ phase=2; cap.classList.add('show'); hud('Calibrating',72); }
+    if(phase===2 && t>=T_BUILD){
+      phase=3; buildT=now;
+      if(window.scrollY>H*.5){ finish(); return; }
+      box.classList.add('clear'); hud('Rebuilding interface',86); buildTargets();
+    }
+
+    // trails that keep the canvas transparent
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='rgba(0,0,0,'+(phase===3?.55:.3)+')'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+
+    var tl = phase===3 ? now-buildT : (phase>=1 ? t-T_FORM : 0), alive=0;
+    for(var i=0;i<N;i++){
+      var p=P[i];
+      if(p.mode===0){ // free swarm: flow field drift
+        var ang=(Math.sin(p.x*.0045+t*.0011)+Math.cos(p.y*.0045-t*.0009))*Math.PI;
+        p.vx=p.vx*.955+Math.cos(ang)*.22; p.vy=p.vy*.955+Math.sin(ang)*.22; p.x+=p.vx; p.y+=p.vy;
+      } else {
+        var lt=phase===3 ? now-buildT : tl, k=(lt-p.del)/p.dur;
+        if(k<=0){ /* waiting */ } else if(k<1){
+          var e=ease(k), dx=p.tx-p.fx, dy=p.ty-p.fy, len=Math.hypot(dx,dy)||1, bend=Math.sin(Math.PI*e)*p.cur;
+          p.x=p.fx+dx*e-dy/len*bend; p.y=p.fy+dy*e+dx/len*bend;
+        } else { p.x=p.tx+(phase===2?Math.sin(t*.004+i)*.6:0); p.y=p.ty;
+          if(phase===3){ if(!p.dieAt)p.dieAt=lt; p.fade=Math.max(0,1-(lt-p.dieAt)/560); } }
+      }
+      var a=p.al*p.fade; if(phase===2) a*=.65+.35*Math.sin(t*.008+i*1.7);
+      if(a<=.01) continue; alive++;
+      ctx.globalAlpha=a; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s);
+    }
+    ctx.globalAlpha=1;
+
+    if(phase===0) hud(null,Math.min(30,t/T_FORM*30));
+    else if(phase===1) hud(null,30+Math.min(1,(t-T_FORM)/(T_HOLD-T_FORM))*42);
+    else if(phase===2) hud(null,72+Math.min(1,(t-T_HOLD)/(T_BUILD-T_HOLD))*14);
+    else {
+      var bt=now-buildT; hud(null,Math.min(100,86+bt/14));
+      parts.forEach(function(o){ if(!o.done && bt>=o.at){ o.done=1; o.el.classList.add('sw-landed'); } });
+      if(bt>800 && alive===0){ finish(); return; }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+
+  function finish(){
+    if(done) return; done=true; cancelAnimationFrame(raf);
+    SEL.forEach(function(s){var el=document.querySelector(s); if(el) el.classList.add('sw-landed');});
+    try{ sessionStorage.setItem('swarmSeen','1'); }catch(e){}
+    box.classList.add('clear','gone');
+    setTimeout(function(){ d.classList.remove('swarm-on'); box.remove(); },800);
+  }
+  box.querySelector('.sw-skip').addEventListener('click',finish);
+  addEventListener('keydown',function(e){ if(e.key==='Escape') finish(); });
+  addEventListener('resize',function(){ if(!done && Math.abs(innerWidth-W)>80) finish(); });
+  setTimeout(finish,7000); // failsafe
+  raf=requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
