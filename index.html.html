@@ -338,6 +338,34 @@ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad
   .sb-ph{position:absolute;background:#f4efe8;transition:opacity .45s ease}
   #sbSkip{position:fixed;right:16px;bottom:16px;z-index:10000;font:600 .62rem 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cbb6a8;background:rgba(26,5,9,.75);border:1px solid rgba(212,175,55,.35);border-radius:99px;padding:10px 16px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   #sbSkip:hover,#sbSkip:focus-visible{color:#f3dfa0;border-color:#d4af37;outline:none}
+  /* Print & packaging gallery */
+  .pp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .pp-card{ margin:0; background:var(--surface, var(--bg-alt)); border:1px solid var(--card-border); border-radius:18px; overflow:hidden; cursor:zoom-in; transition:transform .35s, border-color .35s, box-shadow .35s; display:flex; flex-direction:column; }
+  .pp-card:hover{ transform:translateY(-6px); border-color:var(--gold-500); box-shadow:0 20px 40px -20px rgba(0,0,0,.4); }
+  .pp-card.pp-video{ cursor:default; }
+  .pp-wide{ grid-column:1 / -1; }
+  .pp-media{ position:relative; height:300px; background:#efe9dd; overflow:hidden; }
+  .pp-wide .pp-media{ height:auto; aspect-ratio:1510/340; }
+  .pp-media img, .pp-media video{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s; }
+  .pp-media.fit-contain img{ object-fit:contain; padding:14px; }
+  .pp-card:hover .pp-media img{ transform:scale(1.03); }
+  .pp-badge{ position:absolute; top:12px; left:12px; background:rgba(0,0,0,.6); color:#fff; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; padding:5px 10px; border-radius:20px; }
+  .pp-card figcaption{ padding:20px 22px 24px; }
+  .pp-card h4{ font-size:1.15rem; margin-bottom:8px; }
+  .pp-card p{ font-size:.88rem; color:var(--text-dim); line-height:1.6; }
+  .pp-card .tag2{ display:inline-block; margin-top:12px; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-600); font-weight:700; }
+  .pp-lightbox{ position:fixed; inset:0; z-index:1000; background:rgba(10,8,6,.92); display:flex; align-items:center; justify-content:center; padding:56px 16px; }
+  .pp-lightbox[hidden]{ display:none; }
+  .pp-lightbox figure{ margin:0; max-width:min(1200px,92vw); text-align:center; }
+  .pp-lightbox img{ max-width:100%; max-height:78vh; object-fit:contain; border-radius:8px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .pp-lightbox figcaption{ color:#eee; margin-top:14px; font-size:.9rem; }
+  .pp-lb-close, .pp-lb-nav{ position:absolute; background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:50%; width:46px; height:46px; font-size:1.4rem; cursor:pointer; line-height:1; }
+  .pp-lb-close{ top:16px; right:16px; font-size:1.1rem; }
+  .pp-lb-prev{ left:14px; top:50%; transform:translateY(-50%); }
+  .pp-lb-next{ right:14px; top:50%; transform:translateY(-50%); }
+  .pp-lb-nav[hidden]{ display:none; }
+  @media (max-width:980px){ .pp-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .pp-grid{ grid-template-columns:1fr; } .pp-media{ height:260px; } .pp-lb-nav{ top:auto; bottom:14px; transform:none; } }
 </style>
 </head>
 <body>
@@ -355,6 +383,7 @@ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad
       <a href="#skills">Skills</a>
       <a href="#apps">Apps</a>
       <a href="#websites">Websites</a>
+      <a href="#print">Print</a>
       <a href="#work">Design Work</a>
       <a href="#experience">Experience</a>
       <a href="#contact" class="nav-cta">Get in touch</a>
@@ -941,12 +970,72 @@ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad
         <div class="work-card reveal">
           <span class="work-icon">✥</span>
           <h4>Print &amp; Packaging</h4>
-          <p>Ongoing print, packaging, and collateral design for events — where craft heritage and practical production constraints meet.</p>
+          <p>Packaging, labels, menus and event collateral, many of them printed and in use. <a href="#print" style="color:var(--gold-600); font-weight:600;">See the gallery →</a></p>
           <span class="tag2">Print Design</span>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- PRINT & PACKAGING -->
+  <section class="section" id="print">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Graphic Design</div>
+        <h2>Print, packaging &amp; labels</h2>
+        <p>Food and beverage packaging, product labels, menus, stationery and launch collateral, made in Illustrator, Photoshop and CorelDraw and taken through to print. Tap any piece to see it larger.</p>
+      </div>
+      <div class="pp-grid">
+        <figure class="pp-card reveal" data-gallery='[["assets/print/bakoss-tasty-love.webp","Bakoss Tasty Love — front panel"],["assets/print/bakoss-tasty-love-dieline.webp","Bakoss Tasty Love — dieline with top and front panels"]]'>
+          <div class="pp-media fit-contain"><img src="assets/print/bakoss-tasty-love.webp" alt="Bakoss Tasty Love premium bakery cookies pack, front panel" loading="lazy"></div>
+          <figcaption><h4>Bakoss Tasty Love</h4><p>Pack design for a premium bakery cookie range, with dieline, nutrition panel, barcode and FSSAI details.</p><span class="tag2">Packaging · FMCG</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/gazab-label-range.webp","Gazab — full label range"],["assets/print/gazab-blueberry.webp","Gazab Blueberry"],["assets/print/gazab-jeera-soda.webp","Gazab Jeera Soda"],["assets/print/gazab-mojito.webp","Gazab Mojito"],["assets/print/gazab-cola.webp","Gazab Cola"],["assets/print/gazab-black-jeera-soda.webp","Gazab Black Jeera Soda"]]'>
+          <div class="pp-media"><img style="object-position:top" src="assets/print/gazab-label-range.webp" alt="Gazab soft drink bottle labels in five flavours" loading="lazy"></div>
+          <figcaption><h4>Gazab Soft Drinks</h4><p>A five-flavour bottle label system: one layout, a different colour world for each flavour, with full regulatory text.</p><span class="tag2">Labels · Beverage</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/poppa-corn-front.webp","Poppa Corn tub — front (printed)"],["assets/print/poppa-corn-side-range.webp","Poppa Corn tub — product range panel"],["assets/print/poppa-corn-side-machines.webp","Poppa Corn tub — equipment panel"]]'>
+          <div class="pp-media"><img src="assets/print/poppa-corn-front.webp" alt="Printed Banaco's Poppa Corn popcorn tub" loading="lazy"></div>
+          <figcaption><h4>Banaco's Poppa Corn</h4><p>A printed cinema popcorn tub: a playful parachute-popcorn front and catalogue side panels for the brand's products and machines.</p><span class="tag2">Packaging · Printed</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/nutrazul-hydration-carton.webp","Nutrazul Hydration Booster — sample carton"]]'>
+          <div class="pp-media fit-contain"><img src="assets/print/nutrazul-hydration-carton.webp" alt="Nutrazul Hydration Booster sample sachet carton" loading="lazy"></div>
+          <figcaption><h4>Nutrazul Hydration Booster</h4><p>A bilingual English/French sample carton for the Canadian market, with a supplemented-food facts table and claim badges.</p><span class="tag2">Packaging · Bilingual</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/crompton-honey-ghee-labels.webp","Organic Honey &amp; A2 Cow Ghee jar labels"]]'>
+          <div class="pp-media fit-contain"><img src="assets/print/crompton-honey-ghee-labels.webp" alt="Round jar labels for organic honey and A2 cow ghee" loading="lazy"></div>
+          <figcaption><h4>Organic Honey &amp; A2 Ghee</h4><p>Round jar lid labels for a corporate gift hamper, packed by Soulful Events, in a heritage illustrated style.</p><span class="tag2">Labels · Gifting</span></figcaption>
+        </figure>
+        <figure class="pp-card pp-video reveal">
+          <div class="pp-media"><video src="assets/video/shagun-envelope.mp4" poster="assets/video/shagun-envelope-poster.webp" muted loop playsinline preload="none" aria-label="Printed wedding shagun envelope with pomegranate and parrot illustration"></video><span class="pp-badge">▶ Video</span></div>
+          <figcaption><h4>Wedding Shagun Envelope</h4><p>An illustrated pomegranate-and-parrot envelope on textured stock, with a watercolour wash and a die-cut flap. Soulful Events.</p><span class="tag2">Print · Wedding Stationery</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/upsarpanch-chai-menu.webp","Upsarpanch Chai — English &amp; Hindi menus"]]'>
+          <div class="pp-media fit-contain"><img src="assets/print/upsarpanch-chai-menu.webp" alt="Upsarpanch Chai menu in English and Hindi" loading="lazy"></div>
+          <figcaption><h4>Upsarpanch Chai Menu</h4><p>Matching English and Hindi menu boards for a gud-chai café, with product photography and the brand mascot.</p><span class="tag2">Menu · Print</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/crompton-dura-order-form.webp","Crompton Dura Submersible &amp; Intellisense — launch order form (printed)"]]'>
+          <div class="pp-media"><img src="assets/print/crompton-dura-order-form.webp" alt="Printed Crompton dealer order forms for a product launch" loading="lazy"></div>
+          <figcaption><h4>Crompton Launch Order Form</h4><p>A dealer order form for the Dura Submersible &amp; Intellisense launch, printed and used at the event.</p><span class="tag2">Collateral · Printed</span></figcaption>
+        </figure>
+        <figure class="pp-card reveal" data-gallery='[["assets/print/summerville-diary-front.webp","Summerville School diary — front cover"],["assets/print/summerville-diary-back.webp","Summerville School diary — back cover"]]'>
+          <div class="pp-media"><img src="assets/print/summerville-diary-front.webp" alt="Printed Summerville School diary cover" loading="lazy"></div>
+          <figcaption><h4>Summerville School Diary</h4><p>Front and back covers for a school diary, using a bold geometric pattern built around the school crest.</p><span class="tag2">Print · Education</span></figcaption>
+        </figure>
+        <figure class="pp-card pp-wide reveal" data-gallery='[["assets/print/crompton-range-banner.webp","Crompton product range banner"]]'>
+          <div class="pp-media fit-contain"><img src="assets/print/crompton-range-banner.webp" alt="Crompton product range banner showing fans, lighting, pumps and appliances" loading="lazy"></div>
+          <figcaption><h4>Crompton Product Range Banner</h4><p>A wide-format banner presenting eight product categories in one consistent lineup, for events and dealer displays.</p><span class="tag2">Large Format · Banner</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="pp-lightbox" id="ppLightbox" role="dialog" aria-modal="true" aria-label="Design preview" hidden>
+    <button class="pp-lb-close" aria-label="Close">✕</button>
+    <button class="pp-lb-nav pp-lb-prev" aria-label="Previous">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="pp-lb-nav pp-lb-next" aria-label="Next">›</button>
+  </div>
 
   <!-- EXPERIENCE -->
   <section class="section" id="experience">
@@ -1043,6 +1132,7 @@ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad
         <a href="#about">About</a>
         <a href="#apps">Apps</a>
         <a href="#websites">Websites</a>
+        <a href="#print">Print</a>
         <a href="#work">Work</a>
         <a href="mailto:hashmiazeem98@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/azeem-hashmi-391816194" target="_blank" rel="noopener">LinkedIn</a>
@@ -1205,6 +1295,33 @@ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad
       setTimeout(function(){ kill(s,0); place(o,x0,o.y+rnd(-80,80),550); setTimeout(function(){ c.remove(); },600); },750); },460); }
 
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var lb=document.getElementById('ppLightbox'); if(!lb) return;
+  var img=lb.querySelector('img'), cap=lb.querySelector('figcaption');
+  var prev=lb.querySelector('.pp-lb-prev'), next=lb.querySelector('.pp-lb-next');
+  var items=[], idx=0, lastFocus=null;
+  function show(){ img.src=items[idx][0]; img.alt=items[idx][1]; cap.innerHTML=items[idx][1]+(items.length>1?' &nbsp;·&nbsp; '+(idx+1)+'/'+items.length:''); prev.hidden=next.hidden=items.length<2; }
+  function open(list){ items=list; idx=0; lastFocus=document.activeElement; show(); lb.hidden=false; document.body.style.overflow='hidden'; lb.querySelector('.pp-lb-close').focus(); }
+  function close(){ lb.hidden=true; img.removeAttribute('src'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  function step(d){ idx=(idx+d+items.length)%items.length; show(); }
+  document.querySelectorAll('.pp-card[data-gallery]').forEach(function(c){
+    c.setAttribute('tabindex','0'); c.setAttribute('role','button');
+    function go(){ try{ open(JSON.parse(c.getAttribute('data-gallery'))); }catch(e){} }
+    c.addEventListener('click',go);
+    c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+  });
+  lb.querySelector('.pp-lb-close').addEventListener('click',close);
+  prev.addEventListener('click',function(e){ e.stopPropagation(); step(-1); });
+  next.addEventListener('click',function(e){ e.stopPropagation(); step(1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
+  var v=document.querySelector('.pp-video video');
+  if(v && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){ v.controls=true; }); } else v.pause(); }); },{threshold:.35}).observe(v);
+  } else if(v){ v.controls=true; }
 })();
 </script>
 </body>
