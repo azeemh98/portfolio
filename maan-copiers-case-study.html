@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAAN COPIERS Case Study — Research, Usability Testing &amp; Design System | Azeem Hashmi</title>
+<meta name="description" content="Full UX case study: how Azeem Hashmi researched, designed, tested and shipped MAAN COPIERS, an operations app used daily by 9 staff at a print shop.">
+<link rel="canonical" href="https://azhash.vercel.app/maan-copiers-case-study.html">
+<meta property="og:title" content="MAAN COPIERS — Full UX Case Study by Azeem Hashmi">
+<meta property="og:description" content="Research, personas, storyboard, user flows, usability testing and the design system behind a print-shop operations app in daily use.">
+<meta property="og:url" content="https://azhash.vercel.app/maan-copiers-case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://azhash.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://azhash.vercel.app/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon-950:#1a0509;--maroon-900:#26060c;--maroon-800:#3a0b14;--maroon-700:#4d0f1b;--maroon-600:#6b1526;
+  --gold-300:#f3dfa0;--gold-400:#e8c66b;--gold-500:#d4af37;
+  --cream:#f7ede0;--dim:#cbb6a8;--line:rgba(212,175,55,.28);--surface:#2c0710;
+  /* MAAN COPIERS app tokens (from the live app) */
+  --mc-accent:#2A5CDB;--mc-accent-dark:#1E45AC;--mc-accent-soft:#EAF0FE;--mc-bg:#F3F5F8;--mc-surface:#FFFFFF;
+  --mc-border:#E2E6EC;--mc-border-strong:#CBD3DE;--mc-ink:#111826;--mc-muted:#5B6B80;--mc-faint:#8996A6;--mc-navy:#0F2540;
+  --mc-ok:#1D7A4C;--mc-ok-soft:#E8F5EC;--mc-warn:#8A5A16;--mc-warn-soft:#FDF2E9;--mc-warn-border:#F0C48A;--mc-danger:#B3261E;--mc-danger-soft:#FBEAE9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--maroon-950);color:var(--cream);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--gold-400)}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(26,5,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+header.top a{text-decoration:none;color:var(--cream);font-size:14px}
+header.top .brand{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
+.toc{display:flex;gap:18px;flex-wrap:wrap}
+.toc a{color:var(--dim)}
+.toc a:hover{color:var(--gold-400)}
+@media(max-width:820px){.toc{display:none}}
+.hero{padding:80px 0 40px}
+.eyebrow{color:var(--gold-500);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:600}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(38px,6vw,64px);line-height:1.05;margin:14px 0 18px}
+h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(30px,4vw,42px);line-height:1.15;margin:8px 0 14px}
+h3{font-size:18px;font-weight:600;margin:0 0 6px;color:var(--cream)}
+.lead{font-size:19px;color:var(--dim);max-width:720px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+@media(max-width:720px){.facts{grid-template-columns:repeat(2,1fr)}}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-500)}
+.fact .v{font-size:15px;font-weight:600;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p,.card li{color:var(--dim);font-size:15px}
+.card ul{padding-left:18px}
+.tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-300);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.insight{border-left:3px solid var(--gold-500);padding:4px 0 4px 16px;margin:14px 0}
+.insight b{color:var(--gold-300)}
+.note{font-size:13px;color:var(--dim);font-style:italic;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold-400);font-weight:600;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+td{color:var(--dim)}
+td b{color:var(--cream)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.yes{color:#7fd69f;font-weight:700}.no{color:#7a5a55}
+.sev{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.sev.h{background:#5a1420;color:#ffb3b8}.sev.m{background:#4a3410;color:#f3d79a}.sev.l{background:#173b2a;color:#9fe0b8}
+/* storyboard */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.board{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel svg{width:100%;height:auto;background:#fff8ec}
+.panel .cap{padding:12px 14px}
+.panel .n{color:var(--gold-500);font-size:12px;font-weight:700;letter-spacing:2px}
+.panel p{font-size:14px;color:var(--dim)}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.step small{display:block;color:var(--gold-400);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.arrow{color:var(--gold-500);font-size:18px}
+.auto{border-style:dashed}
+/* design system specimens (rendered with the app's own tokens) */
+.app{background:var(--mc-bg);color:var(--mc-ink);border-radius:16px;padding:26px;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.45}
+.app h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mc-muted);margin:0 0 12px;font-weight:600}
+.app .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.sw{width:118px}
+.sw .c{height:54px;border-radius:8px;border:1px solid var(--mc-border)}
+.sw .l{font-size:11.5px;margin-top:6px;color:var(--mc-ink);font-weight:600}
+.sw .h{font-size:11px;color:var(--mc-muted);font-family:ui-monospace,Consolas,monospace}
+.mc-card{background:var(--mc-surface);border:1px solid var(--mc-border);border-radius:10px;padding:16px 18px}
+.btn-sm{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--mc-border-strong);background:var(--mc-surface);color:var(--mc-ink);border-radius:7px;padding:6px 12px;cursor:default}
+.btn-sm.primary{background:var(--mc-accent);border-color:var(--mc-accent);color:#fff}
+.btn-sm.primary.hover{background:var(--mc-accent-dark)}
+.btn-sm.danger{color:var(--mc-danger);border-color:#e7b9b5}
+.pill{font-size:12px;border:1px solid var(--mc-border-strong);border-radius:99px;padding:4px 12px;background:var(--mc-surface);color:var(--mc-muted)}
+.pill.active{background:var(--mc-navy);border-color:var(--mc-navy);color:#fff}
+.chip{font-size:11.5px;font-weight:600;border-radius:6px;padding:3px 8px}
+.chip.ok{background:var(--mc-ok-soft);color:var(--mc-ok)}.chip.warn{background:var(--mc-warn-soft);color:var(--mc-warn);border:1px solid var(--mc-warn-border)}.chip.bad{background:var(--mc-danger-soft);color:var(--mc-danger)}.chip.info{background:var(--mc-accent-soft);color:var(--mc-accent-dark)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:220px}
+.field label{font-size:11.5px;color:var(--mc-muted);font-weight:600}
+.field .in{border:1px solid var(--mc-border-strong);border-radius:7px;padding:8px 10px;background:#fff;color:var(--mc-ink)}
+.field .in.focus{border-color:var(--mc-accent);box-shadow:0 0 0 3px var(--mc-accent-soft)}
+.dnav{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--mc-border);border-radius:8px;padding:4px}
+.dnav b{font-size:13px;padding:0 6px}
+.dnav span{border:1px solid var(--mc-border);border-radius:6px;padding:2px 9px;color:var(--mc-muted)}
+.banner{background:var(--mc-warn-soft);border:1px solid var(--mc-warn-border);color:var(--mc-warn);border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600}
+.typescale div{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--mc-border);padding:6px 0}
+.typescale code{width:74px;color:var(--mc-muted);font-size:11px}
+.minitbl{width:100%;font-size:12.5px;border-collapse:collapse}
+.minitbl th{color:var(--mc-muted);font-size:11px;letter-spacing:1px;border-bottom:1px solid var(--mc-border);padding:6px 8px}
+.minitbl td{color:var(--mc-ink);border-bottom:1px solid var(--mc-border);padding:7px 8px}
+.minitbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.slip{width:190px;background:#fff;border:1px dashed var(--mc-border-strong);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--mc-ink)}
+.principles li{margin:6px 0}
+.cta{display:inline-block;margin-top:18px;background:var(--gold-500);color:var(--maroon-950);text-decoration:none;font-weight:600;border-radius:99px;padding:12px 22px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">← Azeem Hashmi</a>
+    <nav class="toc" aria-label="Case study sections">
+      <a href="#problem">Problem</a><a href="#research">Research</a><a href="#personas">Users</a><a href="#storyboard">Storyboard</a><a href="#flows">Flows</a><a href="#testing">Testing</a><a href="#system">Design system</a><a href="#outcome">Outcome</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div class="eyebrow">Full case study · Live in daily use</div>
+  <h1>MAAN COPIERS: moving a print shop off paper and Excel</h1>
+  <p class="lead">I researched, designed, tested and built an operations app for a busy print shop. It now runs walk-in jobs, paper stock, invoices, payments and customer accounts for 9 staff, every day.</p>
+  <div class="facts">
+    <div class="fact"><div class="k">My role</div><div class="v">UX research, product design, build</div></div>
+    <div class="fact"><div class="k">Timeline</div><div class="v">Dec 2025 – present</div></div>
+    <div class="fact"><div class="k">Users</div><div class="v">9 staff · 4 roles</div></div>
+    <div class="fact"><div class="k">Releases</div><div class="v">100+ from staff feedback</div></div>
+  </div>
+  <a class="cta" href="https://maan-copiers.vercel.app" target="_blank" rel="noopener">See the live app ↗</a>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="eyebrow">01 · The problem</div>
+    <h2>Busy counter, paper registers, scattered spreadsheets</h2>
+    <p class="lead">Before the app, jobs, stock and billing lived in paper registers and Excel sheets. Each worked on its own, but nothing connected them.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><span class="tag">At the counter</span><h3>Slow while the customer waits</h3><p>Every walk-in job was written by hand, then copied again for the bill. Staff were writing while a queue built up.</p></div>
+      <div class="card"><span class="tag">In the back</span><h3>Stock and billing didn't talk</h3><p>Paper used on jobs wasn't deducted anywhere, so stock was counted by hand. Payments were matched to bills by memory.</p></div>
+      <div class="card"><span class="tag">For the owner</span><h3>No single picture</h3><p>Seeing the day's sales, who owed money or what stock was left meant asking people and checking several sheets.</p></div>
+    </div>
+    <div class="insight"><b>Design goal:</b> one place where a job is entered once, and stock, billing, customer accounts and reports update from it, fast enough to use with a customer standing at the counter.</div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="eyebrow">02 · Research</div>
+    <h2>How I learned what the shop needed</h2>
+    <p class="lead">I work inside the business, so I could research where the work actually happens, not in a meeting room.</p>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card"><span class="tag">Observation</span><h3>Watching the counter</h3><p>I watched staff take walk-in jobs, print, take payment and close the day. I noted every time they wrote the same thing twice, searched for a past job, or had to ask someone.</p></div>
+      <div class="card"><span class="tag">Interviews</span><h3>Talking to the owner and staff</h3><p>I asked the owner what he needed to see every day, and asked staff what slowed them down. Their answers set the priorities and the permission levels.</p></div>
+      <div class="card"><span class="tag">Usability testing</span><h3>Testing with real staff</h3><p>I gave staff early versions on the counter and watched them do real tasks, noting where they hesitated, made mistakes or asked for help.</p></div>
+      <div class="card"><span class="tag">Feedback loop</span><h3>Short release cycles</h3><p>Staff report problems as they happen. I fix and ship small updates quickly: over 100 releases so far, each driven by something staff hit at work.</p></div>
+    </div>
+    <h3 style="margin-top:40px;font-size:20px">Key insights</h3>
+    <div class="insight"><b>Staff think in "today's jobs", not long lists.</b> They look for work by day, so jobs should be browsed day by day.</div>
+    <div class="insight"><b>Every keystroke at the counter costs time.</b> Anything the app can work out on its own, it should.</div>
+    <div class="insight"><b>Not everyone should see everything.</b> Counter staff need the counter; the owner needs money and reports; staff data must stay private.</div>
+    <div class="insight"><b>Payment mistakes come from too much choice.</b> Showing every invoice when recording a payment led to picking the wrong one.</div>
+    <div class="insight"><b>The phone is often the screen.</b> Staff use the app on phones, so wide tables can't shrink into unreadable text.</div>
+  </div>
+</section>
+
+<section id="personas">
+  <div class="wrap">
+    <div class="eyebrow">03 · Who I designed for</div>
+    <h2>Four roles, four different jobs</h2>
+    <div class="grid4" style="margin-top:28px">
+      <div class="card"><span class="tag">Owner / Admin</span><h3>"How did today go?"</h3><p><b style="color:var(--cream)">Needs:</b> sales, cash flow, who owes money, stock, staff.</p><p><b style="color:var(--cream)">Pain:</b> piecing the day together from people and sheets.</p></div>
+      <div class="card"><span class="tag">Accountant</span><h3>"Does every payment match a bill?"</h3><p><b style="color:var(--cream)">Needs:</b> invoices, payments, customer accounts, statements.</p><p><b style="color:var(--cream)">Pain:</b> matching payments to the right invoice by hand.</p></div>
+      <div class="card"><span class="tag">Operator</span><h3>"What's in my queue?"</h3><p><b style="color:var(--cream)">Needs:</b> today's jobs, job details, stock levels.</p><p><b style="color:var(--cream)">Pain:</b> unclear tickets and wrong page counts.</p></div>
+      <div class="card"><span class="tag">Counter staff</span><h3>"Next customer, quickly."</h3><p><b style="color:var(--cream)">Needs:</b> create a walk-in job, take payment, give a receipt.</p><p><b style="color:var(--cream)">Pain:</b> writing everything by hand while people wait.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="storyboard">
+  <div class="wrap">
+    <div class="eyebrow">04 · Storyboard</div>
+    <h2>A walk-in print job, from door to report</h2>
+    <p class="lead">The core journey the app had to make fast: one job, entered once, updating everything else.</p>
+    <div class="board" style="margin-top:28px">
+      <figure class="panel">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Customer arrives at the counter with a file to print"><rect x="0" y="130" width="300" height="50" fill="#ead9c2"/><rect x="150" y="95" width="140" height="40" rx="4" fill="#6b1526"/><circle cx="80" cy="62" r="16" fill="#3a0b14"/><rect x="62" y="80" width="36" height="52" rx="10" fill="#d4af37"/><rect x="100" y="88" width="24" height="30" rx="3" fill="#fff" stroke="#3a0b14"/><circle cx="230" cy="62" r="14" fill="#3a0b14"/><rect x="214" y="78" width="32" height="20" rx="8" fill="#2A5CDB"/><text x="112" y="107" font-size="9" text-anchor="middle" fill="#3a0b14">PDF</text></svg>
+        <figcaption class="cap"><div class="n">01 · ARRIVE</div><p>A customer brings a file: 40 pages, double-sided. A queue is forming.</p></figcaption>
+      </figure>
+      <figure class="panel">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Staff creates a ticket by typing a few letters; the app detects double-sided"><rect x="70" y="18" width="160" height="148" rx="14" fill="#0F2540"/><rect x="80" y="32" width="140" height="120" rx="6" fill="#F3F5F8"/><rect x="88" y="42" width="124" height="18" rx="4" fill="#fff" stroke="#2A5CDB"/><text x="94" y="55" font-size="9" fill="#111826">A4 b/w fr</text><rect x="88" y="64" width="124" height="14" rx="3" fill="#EAF0FE"/><text x="94" y="74" font-size="8" fill="#1E45AC">A4 B/W Front &amp; Back ✓</text><rect x="88" y="86" width="56" height="14" rx="3" fill="#E8F5EC"/><text x="92" y="96" font-size="8" fill="#1D7A4C">Auto: 2-sided</text><rect x="88" y="128" width="124" height="16" rx="4" fill="#2A5CDB"/><text x="150" y="139" font-size="8.5" fill="#fff" text-anchor="middle">Save ticket</text></svg>
+        <figcaption class="cap"><div class="n">02 · TICKET</div><p>Staff type a few letters to find the item. The app spots "front &amp; back" and sets double-sided.</p></figcaption>
+      </figure>
+      <figure class="panel">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Job prints and paper stock is deducted automatically"><rect x="40" y="60" width="120" height="80" rx="8" fill="#4d0f1b"/><rect x="55" y="45" width="90" height="20" fill="#fff" stroke="#3a0b14"/><rect x="60" y="120" width="80" height="8" fill="#d4af37"/><rect x="180" y="40" width="96" height="100" rx="8" fill="#fff" stroke="#CBD3DE"/><text x="192" y="60" font-size="9" fill="#5B6B80">A4 paper</text><text x="192" y="82" font-size="16" font-weight="700" fill="#111826">480</text><text x="232" y="82" font-size="10" fill="#B3261E">−20</text><text x="192" y="104" font-size="9" fill="#5B6B80">Print counter</text><text x="192" y="124" font-size="12" font-weight="700" fill="#1D7A4C">+40 auto</text></svg>
+        <figcaption class="cap"><div class="n">03 · PRINT</div><p>As the job runs, paper stock is deducted and the machine counter updates from the ticket. Nobody counts by hand.</p></figcaption>
+      </figure>
+      <figure class="panel">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Customer pays and a thermal receipt prints"><rect x="150" y="95" width="140" height="40" rx="4" fill="#6b1526"/><rect x="0" y="130" width="300" height="50" fill="#ead9c2"/><rect x="40" y="70" width="70" height="40" rx="6" fill="#0F2540"/><rect x="52" y="30" width="46" height="46" fill="#fff" stroke="#3a0b14"/><line x1="58" y1="42" x2="92" y2="42" stroke="#111826"/><line x1="58" y1="52" x2="86" y2="52" stroke="#111826"/><line x1="58" y1="62" x2="90" y2="62" stroke="#111826"/><circle cx="220" cy="62" r="16" fill="#3a0b14"/><rect x="202" y="80" width="36" height="20" rx="8" fill="#d4af37"/><rect x="150" y="70" width="40" height="24" rx="4" fill="#1D7A4C"/><text x="170" y="86" font-size="9" fill="#fff" text-anchor="middle">PAID</text></svg>
+        <figcaption class="cap"><div class="n">04 · PAY</div><p>Marking the job paid prints a thermal receipt straight away. The customer leaves; the next one steps up.</p></figcaption>
+      </figure>
+      <figure class="panel">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Accountant records a payment and only matching invoices are offered"><rect x="50" y="22" width="200" height="140" rx="10" fill="#fff" stroke="#CBD3DE"/><text x="64" y="44" font-size="10" font-weight="700" fill="#111826">Record payment · Received</text><rect x="64" y="56" width="172" height="20" rx="4" fill="#EAF0FE"/><text x="72" y="70" font-size="9" fill="#1E45AC">INV-1043 · Sales · ₹ 640</text><rect x="64" y="80" width="172" height="20" rx="4" fill="#F3F5F8"/><text x="72" y="94" font-size="9" fill="#5B6B80">INV-1039 · Sales · ₹ 1,200</text><text x="64" y="120" font-size="8.5" fill="#8996A6">Purchase invoices hidden</text><rect x="164" y="132" width="72" height="18" rx="4" fill="#2A5CDB"/><text x="200" y="144" font-size="8.5" fill="#fff" text-anchor="middle">Save</text></svg>
+        <figcaption class="cap"><div class="n">05 · RECONCILE</div><p>When the accountant records money received, only sales invoices appear, so it can't be matched to the wrong bill.</p></figcaption>
+      </figure>
+      <figure class="panel">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Owner checks the day's report on a phone"><rect x="105" y="14" width="90" height="156" rx="14" fill="#0F2540"/><rect x="112" y="28" width="76" height="128" rx="6" fill="#F3F5F8"/><text x="118" y="44" font-size="8" fill="#5B6B80">Today</text><text x="118" y="60" font-size="13" font-weight="700" fill="#111826">Sales</text><rect x="118" y="70" width="10" height="40" fill="#2A5CDB"/><rect x="132" y="84" width="10" height="26" fill="#2A5CDB"/><rect x="146" y="76" width="10" height="34" fill="#2A5CDB"/><rect x="160" y="64" width="10" height="46" fill="#1D7A4C"/><rect x="118" y="120" width="64" height="12" rx="3" fill="#FDF2E9"/><text x="121" y="129" font-size="7" fill="#8A5A16">3 customers owe</text></svg>
+        <figcaption class="cap"><div class="n">06 · REVIEW</div><p>At day's end the owner sees sales, dues and stock on his phone, without asking anyone.</p></figcaption>
+      </figure>
+    </div>
+    <p class="note">Illustrated storyboard of the real counter journey. Screens are simplified and amounts are sample data.</p>
+  </div>
+</section>
+
+<section id="flows">
+  <div class="wrap">
+    <div class="eyebrow">05 · User flow &amp; structure</div>
+    <h2>Enter once, update everywhere</h2>
+    <h3 style="margin-top:20px">Walk-in job flow</h3>
+    <div class="flow" style="margin-top:12px">
+      <div class="step"><small>Counter</small>New ticket</div><span class="arrow">→</span>
+      <div class="step"><small>Counter</small>Search items</div><span class="arrow">→</span>
+      <div class="step auto"><small>Automatic</small>1 or 2-sided detected</div><span class="arrow">→</span>
+      <div class="step"><small>Counter</small>Save (all or nothing)</div><span class="arrow">→</span>
+      <div class="step"><small>Counter</small>Mark paid</div><span class="arrow">→</span>
+      <div class="step auto"><small>Automatic</small>Receipt · stock · counter · invoice · account</div>
+    </div>
+    <p class="note" style="font-style:normal">Dashed steps happen on their own. A ticket either saves completely or not at all, so there are never half-saved invoices or skipped ticket numbers.</p>
+
+    <h3 style="margin-top:40px">What each role can see</h3>
+    <div class="tbl" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Area</th><th>Owner / Admin</th><th>Accountant</th><th>Operator</th><th>Counter</th></tr></thead>
+        <tbody>
+          <tr><td><b>Walk-in counter</b></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td><b>Job tickets</b></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td><b>Stock</b></td><td class="yes">✓</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td><b>Invoices &amp; payments</b></td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr><td><b>Customer accounts</b></td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr><td><b>Reports &amp; cash flow</b></td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr><td><b>Staff, payroll &amp; settings</b></td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Each staff account is also tied to one trusted device, and staff details stay private to the admin.</p>
+  </div>
+</section>
+
+<section id="testing">
+  <div class="wrap">
+    <div class="eyebrow">06 · Usability testing</div>
+    <h2>Testing at the counter, during real shifts</h2>
+    <p class="lead">No lab: I put each version in front of the people who use it and watched them do their normal work.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><span class="tag">Who</span><h3>Shop staff in every role</h3><p>Counter staff, operators, the accountant and the owner, each testing the parts they use.</p></div>
+      <div class="card"><span class="tag">Tasks</span><h3>Real, everyday tasks</h3><ul><li>Create a walk-in job</li><li>Find yesterday's job</li><li>Record a payment</li><li>Check stock</li><li>Print a receipt</li></ul></div>
+      <div class="card"><span class="tag">How</span><h3>Watch, note, fix, re-test</h3><p>I noted hesitations, wrong taps and questions, fixed the biggest problems first, shipped, then watched again.</p></div>
+    </div>
+    <h3 style="margin-top:40px">What testing found, and what I changed</h3>
+    <div class="tbl" style="margin-top:12px">
+      <table>
+        <thead><tr><th>What I saw</th><th>Impact</th><th>Design change</th></tr></thead>
+        <tbody>
+          <tr><td><b>Finding a past job meant scrolling one long list.</b></td><td><span class="sev h">High</span></td><td>Day-by-day ticket view with ◀ ▶ and a calendar, matching how staff think about work.</td></tr>
+          <tr><td><b>Front-and-back jobs were sometimes entered as one-sided, so page counts and prices were wrong.</b></td><td><span class="sev h">High</span></td><td>The app reads the job description and sets double-sided automatically.</td></tr>
+          <tr><td><b>Recording a payment, people picked the wrong invoice from a full list.</b></td><td><span class="sev h">High</span></td><td>The payment form shows only invoices that match the payment direction (received → sales, paid → purchases).</td></tr>
+          <tr><td><b>Typing item names fully was slow with a customer waiting.</b></td><td><span class="sev m">Medium</span></td><td>Type-to-search items: a few letters are enough.</td></tr>
+          <tr><td><b>Customers asked for a receipt; staff wrote one by hand.</b></td><td><span class="sev m">Medium</span></td><td>A thermal receipt prints the moment a job is marked paid.</td></tr>
+          <tr><td><b>On phones, wide tables shrank the whole page into tiny text.</b></td><td><span class="sev m">Medium</span></td><td>Wide tables now scroll sideways inside their own card; the rest of the page stays readable.</td></tr>
+          <tr><td><b>A dropped connection could leave a half-saved ticket.</b></td><td><span class="sev h">High</span></td><td>Saving is all-or-nothing: the ticket, invoice and stock update succeed together or not at all.</td></tr>
+          <tr><td><b>New staff were nervous about breaking real records while learning.</b></td><td><span class="sev l">Low</span></td><td>A Demo Mode with practice data and a clear banner, separate from live data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <div class="eyebrow">07 · Design system</div>
+    <h2>Calm, dense and built for speed</h2>
+    <p class="lead">The shop's screen is full of numbers, so the system keeps the interface quiet and uses colour only to mean something.</p>
+    <div class="card" style="margin:24px 0">
+      <h3>Principles</h3>
+      <ul class="principles">
+        <li><b style="color:var(--cream)">Colour means status.</b> Green is done or paid, amber needs attention, red is a problem, blue is the action. Nothing is coloured just to decorate.</li>
+        <li><b style="color:var(--cream)">Dense but readable.</b> Small, steady type (11–15px) with tabular numbers so columns of amounts line up.</li>
+        <li><b style="color:var(--cream)">One main action per card.</b> One filled blue button; everything else is outlined.</li>
+        <li><b style="color:var(--cream)">Forgiving by default.</b> Safe practice mode, all-or-nothing saves, and choices narrowed so mistakes are hard to make.</li>
+      </ul>
+    </div>
+
+    <div class="app">
+      <h4>Colour tokens</h4>
+      <div class="row">
+        <div class="sw"><div class="c" style="background:#2A5CDB"></div><div class="l">accent</div><div class="h">#2A5CDB</div></div>
+        <div class="sw"><div class="c" style="background:#1E45AC"></div><div class="l">accent-dark</div><div class="h">#1E45AC</div></div>
+        <div class="sw"><div class="c" style="background:#EAF0FE"></div><div class="l">accent-soft</div><div class="h">#EAF0FE</div></div>
+        <div class="sw"><div class="c" style="background:#0F2540"></div><div class="l">navy</div><div class="h">#0F2540</div></div>
+        <div class="sw"><div class="c" style="background:#111826"></div><div class="l">ink</div><div class="h">#111826</div></div>
+        <div class="sw"><div class="c" style="background:#5B6B80"></div><div class="l">muted</div><div class="h">#5B6B80</div></div>
+      </div>
+      <div class="row">
+        <div class="sw"><div class="c" style="background:#F3F5F8"></div><div class="l">bg</div><div class="h">#F3F5F8</div></div>
+        <div class="sw"><div class="c" style="background:#FFFFFF"></div><div class="l">surface</div><div class="h">#FFFFFF</div></div>
+        <div class="sw"><div class="c" style="background:#E2E6EC"></div><div class="l">border</div><div class="h">#E2E6EC</div></div>
+        <div class="sw"><div class="c" style="background:#1D7A4C"></div><div class="l">ok</div><div class="h">#1D7A4C</div></div>
+        <div class="sw"><div class="c" style="background:#8A5A16"></div><div class="l">warn</div><div class="h">#8A5A16</div></div>
+        <div class="sw"><div class="c" style="background:#B3261E"></div><div class="l">danger</div><div class="h">#B3261E</div></div>
+      </div>
+
+      <div class="grid2" style="gap:22px">
+        <div>
+          <h4>Type · Inter</h4>
+          <div class="typescale">
+            <div><code>15px / 600</code><span style="font-size:15px;font-weight:600">Card title</span></div>
+            <div><code>13.5px / 500</code><span style="font-size:13.5px;font-weight:500">Customer name</span></div>
+            <div><code>13px / 400</code><span style="font-size:13px">Body and table text</span></div>
+            <div><code>12px / 400</code><span style="font-size:12px">Secondary detail</span></div>
+            <div><code>11px / 600</code><span style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#5B6B80">Column label</span></div>
+          </div>
+        </div>
+        <div>
+          <h4>Shape &amp; spacing</h4>
+          <p style="color:#5B6B80">Radius <b style="color:#111826">6–7px</b> for controls, <b style="color:#111826">10px</b> for cards. Spacing steps <b style="color:#111826">4 · 6 · 8 · 10 · 12 · 14 · 16px</b>; 8px is the default gap.</p>
+          <div class="row" style="margin-top:14px">
+            <div style="width:40px;height:40px;border:1px solid #CBD3DE;border-radius:6px;background:#fff"></div>
+            <div style="width:40px;height:40px;border:1px solid #CBD3DE;border-radius:7px;background:#fff"></div>
+            <div style="width:40px;height:40px;border:1px solid #CBD3DE;border-radius:10px;background:#fff"></div>
+          </div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:10px">Buttons</h4>
+      <div class="row"><button class="btn-sm primary" type="button">Save ticket</button><button class="btn-sm primary hover" type="button">Hover</button><button class="btn-sm" type="button">Print</button><button class="btn-sm" type="button">Export</button><button class="btn-sm danger" type="button">Delete</button></div>
+
+      <h4>Filters &amp; status</h4>
+      <div class="row"><span class="pill active">All</span><span class="pill">Unpaid</span><span class="pill">Paid</span><span style="width:12px"></span><span class="chip ok">Paid</span><span class="chip warn">Low stock</span><span class="chip bad">Overdue</span><span class="chip info">2-sided</span></div>
+
+      <h4>Inputs &amp; navigation</h4>
+      <div class="row" style="align-items:flex-end">
+        <div class="field"><label>Item</label><div class="in focus">A4 b/w fr|</div></div>
+        <div class="field" style="min-width:120px"><label>Qty</label><div class="in">40</div></div>
+        <div class="dnav"><span>◀</span><b>Today, 29 Nov</b><span>▶</span></div>
+      </div>
+      <div class="row"><div class="banner">🧪 DEMO MODE — this is practice data. Nothing here affects real stock, sales, or customer records.</div></div>
+
+      <h4>Card · table · receipt</h4>
+      <div class="grid2" style="gap:18px;align-items:start">
+        <div class="mc-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:15px">Today's tickets</b><button class="btn-sm primary" type="button">+ New</button></div>
+          <table class="minitbl"><thead><tr><th>#</th><th>Job</th><th style="text-align:right">₹</th><th>Status</th></tr></thead>
+            <tbody><tr><td>214</td><td>A4 B/W 2-sided × 40</td><td class="num">160</td><td><span class="chip ok">Paid</span></td></tr>
+            <tr><td>215</td><td>Colour A3 × 6</td><td class="num">300</td><td><span class="chip warn">Unpaid</span></td></tr>
+            <tr><td>216</td><td>Spiral binding</td><td class="num">60</td><td><span class="chip ok">Paid</span></td></tr></tbody></table>
+        </div>
+        <div class="slip">MAAN COPIERS<br>Ticket #214<br>-----------------------<br>A4 B/W 2-sided ×40<br>Total &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;₹160<br>PAID · Cash<br>-----------------------<br>Thank you!</div>
+      </div>
+      <p style="color:#8996A6;font-size:11.5px;margin-top:14px">Components rendered with the live app's tokens. Data is sample data.</p>
+    </div>
+  </div>
+</section>
+
+<section id="outcome">
+  <div class="wrap">
+    <div class="eyebrow">08 · Outcome</div>
+    <h2>In daily use, and still improving</h2>
+    <div class="grid3" style="margin-top:24px">
+      <div class="card"><h3>Paper and Excel replaced</h3><p>Jobs, stock, invoices, payments and customer accounts now live in one app used by all 9 staff every day.</p></div>
+      <div class="card"><h3>Faster at the counter</h3><p>Staff say jobs and billing are quicker: one entry instead of writing the same job in several places.</p></div>
+      <div class="card"><h3>Fewer mistakes</h3><p>Automatic stock deduction, double-sided detection and matched payments removed the errors staff used to fix by hand.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card"><h3>What I learned</h3><p>The best research happened at the counter, not in planning. Small, frequent releases kept staff trusting the app, because they saw their feedback turn into fixes within days.</p></div>
+      <div class="card"><h3>What's next</h3><p>Start measuring: time per walk-in ticket and errors per week, so future changes can be judged with numbers, not only with feedback.</p></div>
+    </div>
+    <a class="cta" href="/#case-study">← Back to portfolio</a>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Azeem Hashmi · Product Designer · <a href="mailto:hashmiazeem98@gmail.com">hashmiazeem98@gmail.com</a></footer>
+</body>
+</html>
