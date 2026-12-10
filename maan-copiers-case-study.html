@@ -122,6 +122,17 @@ td b{color:var(--cream)}
 .principles li{margin:6px 0}
 .cta{display:inline-block;margin-top:18px;background:var(--gold-500);color:var(--maroon-950);text-decoration:none;font-weight:600;border-radius:99px;padding:12px 22px}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+
+/* product tour */
+.tour{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:28px;align-items:start;margin-top:26px}
+@media(max-width:820px){.tour{grid-template-columns:1fr}}
+.tour video{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:#15102e;aspect-ratio:720/1436}
+@media(max-width:820px){.tour video{max-width:320px;margin:0 auto}}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:520px){.shots{grid-template-columns:repeat(2,1fr)}}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.shots figcaption{font-size:13px;color:var(--dim);margin-top:6px}
 </style>
 </head>
 <body>
@@ -130,7 +141,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);fon
   <div class="wrap">
     <a class="brand" href="/">← Azeem Hashmi</a>
     <nav class="toc" aria-label="Case study sections">
-      <a href="#problem">Problem</a><a href="#research">Research</a><a href="#personas">Users</a><a href="#storyboard">Storyboard</a><a href="#flows">Flows</a><a href="#testing">Testing</a><a href="#system">Design system</a><a href="#outcome">Outcome</a>
+      <a href="#product">Product</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#personas">Users</a><a href="#storyboard">Storyboard</a><a href="#flows">Flows</a><a href="#testing">Testing</a><a href="#system">Design system</a><a href="#outcome">Outcome</a>
     </nav>
   </div>
 </header>
@@ -149,6 +160,26 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);fon
   <a class="cta" href="https://ruhi-enterprises-demo.vercel.app/" target="_blank" rel="noopener">Try the live demo ↗</a>
   <p class="note">The demo is a rebranded copy of the app with sample data, so the shop's real records stay private.</p>
 </div>
+
+<section id="product">
+  <div class="wrap">
+    <div class="eyebrow">00 · The product</div>
+    <h2>See it working</h2>
+    <p class="lead">A 40-second walk through the demo on a phone: stock, a walk-in job from ticket to printed slip, the job board, accounts, reports and team access.</p>
+    <div class="tour">
+      <video src="/assets/aizen-erp/aizen-erp-walkthrough.mp4" poster="/assets/aizen-erp/walkthrough-poster.webp" controls muted playsinline preload="none" width="720" height="1436" aria-label="Screen recording of the app demo on a phone"></video>
+      <div class="shots">
+      <figure><img src="/assets/aizen-erp/stock-dashboard.webp" width="540" height="1077" loading="lazy" decoding="async" alt="Stock dashboard screen of the app on a phone, with sample data"><figcaption>Stock dashboard</figcaption></figure>
+      <figure><img src="/assets/aizen-erp/walk-in-ticket.webp" width="540" height="1077" loading="lazy" decoding="async" alt="Walk-in job ticket screen of the app on a phone, with sample data"><figcaption>Walk-in job ticket</figcaption></figure>
+      <figure><img src="/assets/aizen-erp/job-slip.webp" width="540" height="1077" loading="lazy" decoding="async" alt="Printed job slip screen of the app on a phone, with sample data"><figcaption>Printed job slip</figcaption></figure>
+      <figure><img src="/assets/aizen-erp/job-status-board.webp" width="540" height="1077" loading="lazy" decoding="async" alt="Job status board screen of the app on a phone, with sample data"><figcaption>Job status board</figcaption></figure>
+      <figure><img src="/assets/aizen-erp/reports.webp" width="540" height="1077" loading="lazy" decoding="async" alt="Reports and GST summary screen of the app on a phone, with sample data"><figcaption>Reports and GST summary</figcaption></figure>
+      <figure><img src="/assets/aizen-erp/team-access.webp" width="540" height="1077" loading="lazy" decoding="async" alt="Team access by role screen of the app on a phone, with sample data"><figcaption>Team access by role</figcaption></figure>
+      </div>
+    </div>
+    <p class="note">Recorded on the public demo with sample data. A sample customer phone number is blurred.</p>
+  </div>
+</section>
 
 <section id="problem">
   <div class="wrap">
