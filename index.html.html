@@ -255,6 +255,18 @@
   html[data-theme="dark"] .link-btn{ color:var(--gold-400); }
   .link-btn.disabled{ opacity:.55; border-bottom-color:var(--card-border); cursor:default; }
 
+
+  /* ---------- Case study CTA ---------- */
+  .cs-cta{ max-width:620px; display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:22px; padding:18px 22px; border-radius:18px;
+    background:linear-gradient(135deg, var(--gold-400), var(--gold-600)); color:var(--maroon-950); text-decoration:none;
+    box-shadow:0 14px 34px -10px rgba(212,175,55,.55); transition:transform .28s ease, box-shadow .28s ease; }
+  .cs-cta:hover{ transform:translateY(-3px); box-shadow:0 20px 40px -10px rgba(212,175,55,.7); }
+  .cs-cta:focus-visible{ outline:2px solid var(--gold-400); outline-offset:4px; }
+  .cs-cta-text{ display:flex; flex-direction:column; gap:4px; }
+  .cs-cta-title{ font-weight:700; font-size:1.02rem; letter-spacing:.01em; }
+  .cs-cta-sub{ font-size:.82rem; opacity:.82; line-height:1.45; }
+  .cs-cta-arrow{ flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--maroon-950); color:var(--gold-400); font-size:1.15rem; transition:transform .28s ease; }
+  .cs-cta:hover .cs-cta-arrow{ transform:translateX(4px); }
   /* ---------- Design work grid ---------- */
   .work-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
   .work-card{
@@ -543,7 +555,11 @@ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.ad
         </div>
         <div class="t-item reveal">
           <div class="t-role">Outcome</div>
-          <div class="t-desc">The app is in daily production use. Stock is deducted automatically from job line items, the machine print counter fills itself from tickets, and customer statements and accounting exports to Tally (the accounting software) take one click. I keep improving it in short cycles based on what staff report at the counter.<br><a href="/maan-copiers-case-study.html" style="display:inline-block;margin-top:14px;font-weight:600;">Read the full case study: research, storyboard, usability testing &amp; design system →</a></div>
+          <div class="t-desc">The app is in daily production use. Stock is deducted automatically from job line items, the machine print counter fills itself from tickets, and customer statements and accounting exports to Tally (the accounting software) take one click. I keep improving it in short cycles based on what staff report at the counter.</div>
+          <a class="cs-cta" href="/maan-copiers-case-study.html">
+            <span class="cs-cta-text"><span class="cs-cta-title">Read the full case study</span><span class="cs-cta-sub">Research, storyboard, usability testing, design system and a 40-second demo video</span></span>
+            <span class="cs-cta-arrow" aria-hidden="true">→</span>
+          </a></div>
         </div>
       </div>
     </div>
